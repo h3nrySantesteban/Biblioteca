@@ -227,3 +227,14 @@ button.cta { border: none; font: inherit; font-size: .95rem; font-weight: 500; c
 .empty p { margin: 0; }
 .detail-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
 .detail-actions .close { margin-top: 0; }
+
+/* ---------- Botón de Google ---------- */
+.google-btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 14px; font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer;
+}
+.google-btn:hover:not(:disabled) { border-color: var(--ink); }
+.google-btn:disabled { opacity: .6; cursor: wait; }
+.auth-or { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--muted); font-size: .8rem; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }

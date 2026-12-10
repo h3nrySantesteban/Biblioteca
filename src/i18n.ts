@@ -63,6 +63,8 @@ export interface Copy {
     checkEmailConfirm: string;
     checkEmailMagic: string;
     needEmail: string;
+    google: string;
+    or: string;
   };
 }
 
@@ -98,6 +100,8 @@ export const copy: Record<Lang, Copy> = {
       checkEmailConfirm: "Te enviamos un email para confirmar tu cuenta. Revisá tu bandeja.",
       checkEmailMagic: "Te enviamos un enlace para ingresar. Revisá tu email.",
       needEmail: "Escribí tu email primero.",
+      google: "Continuar con Google",
+      or: "o",
     },
   },
   en: {
@@ -131,6 +135,8 @@ export const copy: Record<Lang, Copy> = {
       checkEmailConfirm: "We sent you an email to confirm your account. Check your inbox.",
       checkEmailMagic: "We sent you a sign-in link. Check your email.",
       needEmail: "Enter your email first.",
+      google: "Continue with Google",
+      or: "or",
     },
   },
 };

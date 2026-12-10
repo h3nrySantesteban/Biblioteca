@@ -16,6 +16,14 @@ function Root() {
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
 
+  // Tras confirmar el email, el enlace mágico o Google, se vuelve con ?next=app.
+  useEffect(() => {
+    if (session && new URLSearchParams(window.location.search).get("next") === "app") {
+      window.history.replaceState(null, "", window.location.pathname);
+      window.location.hash = "#/app";
+    }
+  }, [session]);
+
   const wantsApp = route === "#/app";
 
   // Sin sesión no se muestra la biblioteca: se vuelve a la landing.
