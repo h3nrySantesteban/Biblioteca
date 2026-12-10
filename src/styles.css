@@ -220,3 +220,10 @@ button.cta { border: none; font: inherit; font-size: .95rem; font-weight: 500; c
   color: var(--ink); text-decoration: underline; cursor: pointer; text-align: left;
 }
 .link.muted { color: var(--muted); text-decoration: none; }
+
+/* ---------- Estados de la biblioteca ---------- */
+.app-error { max-width: 1100px; margin: 0 auto 16px; color: #b3261e; font-size: .9rem; }
+.empty { max-width: 1100px; margin: 0 auto 24px; color: var(--muted); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.empty p { margin: 0; }
+.detail-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.detail-actions .close { margin-top: 0; }

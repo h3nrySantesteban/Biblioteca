@@ -1,0 +1,71 @@
+import { supabase } from "./supabase";
+import type { Book, BookStatus } from "../types";
+
+interface BookRow {
+  id: string;
+  title: string;
+  authors: string[];
+  status: Book["status"];
+  format: Book["format"];
+  source: Book["source"];
+  isbn: string | null;
+  cover: string | null;
+  pages: number | null;
+  publisher: string | null;
+}
+
+const COLUMNS = "id,title,authors,status,format,source,isbn,cover,pages,publisher";
+
+const fromRow = (r: BookRow): Book => ({
+  id: r.id,
+  title: r.title,
+  authors: r.authors,
+  status: r.status,
+  format: r.format,
+  source: r.source,
+  isbn: r.isbn ?? undefined,
+  cover: r.cover ?? undefined,
+  pages: r.pages ?? undefined,
+  publisher: r.publisher ?? undefined,
+});
+
+// `user_id` lo completa la base (auth.uid()), y RLS limita todo al usuario actual.
+const toRow = (b: Omit<Book, "id">) => ({
+  title: b.title,
+  authors: b.authors,
+  status: b.status,
+  format: b.format,
+  source: b.source,
+  isbn: b.isbn ?? null,
+  cover: b.cover ?? null,
+  pages: b.pages ?? null,
+  publisher: b.publisher ?? null,
+});
+
+export async function fetchBooks(): Promise<Book[]> {
+  const { data, error } = await supabase
+    .from("books")
+    .select(COLUMNS)
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return (data as BookRow[]).map(fromRow);
+}
+
+export async function insertBooks(books: Omit<Book, "id">[]): Promise<Book[]> {
+  const { data, error } = await supabase
+    .from("books")
+    .insert(books.map(toRow))
+    .select(COLUMNS);
+  if (error) throw error;
+  return (data as BookRow[]).map(fromRow);
+}
+
+export async function updateBookStatus(id: string, status: BookStatus): Promise<void> {
+  const { error } = await supabase.from("books").update({ status }).eq("id", id);
+  if (error) throw error;
+}
+
+export async function deleteBook(id: string): Promise<void> {
+  const { error } = await supabase.from("books").delete().eq("id", id);
+  if (error) throw error;
+}

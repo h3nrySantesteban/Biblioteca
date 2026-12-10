@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Book, BookStatus } from "./types";
 import { sampleBooks } from "./data/sample";
 import { Shelf } from "./components/Shelf";
 import { supabase } from "./lib/supabase";
+import { deleteBook, fetchBooks, insertBooks, updateBookStatus } from "./lib/books";
 
 type Filter = "todos" | BookStatus;
 
@@ -13,9 +14,57 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 
 export default function App() {
-  const [books] = useState<Book[]>(sampleBooks);
+  const [books, setBooks] = useState<Book[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("todos");
   const [selected, setSelected] = useState<Book | null>(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      setBooks(await fetchBooks());
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "No se pudieron cargar los libros.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const run = async (action: () => Promise<void>) => {
+    setError(null);
+    try {
+      await action();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Algo salió mal.");
+    }
+  };
+
+  const loadSamples = () =>
+    run(async () => {
+      const created = await insertBooks(sampleBooks.map(({ id: _id, ...rest }) => rest));
+      setBooks((prev) => [...prev, ...created]);
+    });
+
+  const toggleStatus = (book: Book) =>
+    run(async () => {
+      const next: BookStatus = book.status === "leído" ? "quiero leer" : "leído";
+      await updateBookStatus(book.id, next);
+      setBooks((prev) => prev.map((b) => (b.id === book.id ? { ...b, status: next } : b)));
+      setSelected({ ...book, status: next });
+    });
+
+  const remove = (book: Book) =>
+    run(async () => {
+      await deleteBook(book.id);
+      setBooks((prev) => prev.filter((b) => b.id !== book.id));
+      setSelected(null);
+    });
 
   const visible = useMemo(
     () => (filter === "todos" ? books : books.filter((b) => b.status === filter)),
@@ -55,6 +104,24 @@ export default function App() {
       </header>
 
       <main>
+        {error && (
+          <p className="app-error" role="alert">
+            {error}{" "}
+            <button className="link" onClick={load}>
+              Reintentar
+            </button>
+          </p>
+        )}
+
+        {!loading && !error && books.length === 0 && (
+          <div className="empty">
+            <p>Tu biblioteca está vacía.</p>
+            <button className="add" onClick={loadSamples}>
+              Cargar libros de ejemplo
+            </button>
+          </div>
+        )}
+
         <Shelf books={visible} onSelect={setSelected} />
       </main>
 
@@ -70,9 +137,17 @@ export default function App() {
               <span className="badge">{selected.format}</span>
             </p>
             {selected.isbn && <p className="meta">ISBN {selected.isbn}</p>}
-            <button className="close" onClick={() => setSelected(null)}>
-              Cerrar
-            </button>
+            <div className="detail-actions">
+              <button className="close" onClick={() => toggleStatus(selected)}>
+                {selected.status === "leído" ? "Pasar a quiero leer" : "Marcar como leído"}
+              </button>
+              <button className="link" onClick={() => remove(selected)}>
+                Eliminar
+              </button>
+              <button className="link muted" onClick={() => setSelected(null)}>
+                Cerrar
+              </button>
+            </div>
           </div>
         </div>
       )}
