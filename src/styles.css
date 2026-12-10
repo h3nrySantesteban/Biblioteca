@@ -162,9 +162,10 @@ body:has(.landing) { overflow: hidden; }
   font-size: clamp(1.7rem, 5.2vw, 4rem);
   line-height: 1.08;
   letter-spacing: -.03em;
-  font-weight: 700;
+  font-weight: 400;
   text-wrap: balance;
 }
+.landing-title strong { font-weight: 700; }
 .landing-lead { margin: 0; max-width: 620px; font-size: clamp(.95rem, 1.6vw, 1.15rem); color: #4a4a46; line-height: 1.45; }
 
 .points {
@@ -198,3 +199,24 @@ body:has(.landing) { overflow: hidden; }
 @media (max-height: 560px) {
   .mini-shelf, .landing-lead { display: none; }
 }
+
+/* ---------- Login ---------- */
+.landing-top { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+.lang.login { color: var(--ink); border-color: var(--ink); }
+button.cta { border: none; font: inherit; font-size: .95rem; font-weight: 500; cursor: pointer; }
+.detail.auth { display: flex; flex-direction: column; gap: 12px; }
+.detail.auth label { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); }
+.detail.auth input {
+  font: inherit; font-size: .95rem; color: var(--ink); padding: 9px 10px;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff;
+}
+.detail.auth input:focus { outline: none; border-color: var(--ink); }
+.auth-submit { align-self: stretch; text-align: center; }
+.auth-submit:disabled { opacity: .6; cursor: wait; }
+.auth-msg { margin: 0; font-size: .85rem; }
+.auth-msg.error { color: #b3261e; }
+.link {
+  background: none; border: none; padding: 2px 0; font: inherit; font-size: .85rem;
+  color: var(--ink); text-decoration: underline; cursor: pointer; text-align: left;
+}
+.link.muted { color: var(--muted); text-decoration: none; }

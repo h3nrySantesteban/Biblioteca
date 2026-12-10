@@ -40,17 +40,38 @@ export function saveLang(lang: Lang) {
 }
 
 export interface Copy {
-  title: string;
+  /** [primera frase sin negrita, segunda frase en negrita] */
+  title: [string, string];
   lead: string;
   points: { heading: string; text: string }[];
   cta: string;
   ctaHint: string;
+  auth: {
+    login: string;
+    signOut: string;
+    titleIn: string;
+    titleUp: string;
+    email: string;
+    password: string;
+    submitIn: string;
+    submitUp: string;
+    magic: string;
+    toUp: string;
+    toIn: string;
+    close: string;
+    working: string;
+    checkEmailConfirm: string;
+    checkEmailMagic: string;
+    needEmail: string;
+  };
 }
 
 export const copy: Record<Lang, Copy> = {
   es: {
-    title:
-      "Llegó fin de año y no sé cuántos libros leí este 2026. No quiero que me vuelva a pasar.",
+    title: [
+      "Llegó fin de año y no sé cuántos libros leí este 2026.",
+      "No quiero que me vuelva a pasar.",
+    ],
     lead:
       "Mi Biblioteca es tu estantería digital: guardá lo que leíste, lo que querés leer, y llevá la cuenta sin esfuerzo.",
     points: [
@@ -60,10 +81,30 @@ export const copy: Record<Lang, Copy> = {
     ],
     cta: "Ver mi biblioteca",
     ctaHint: "Proyecto de hackathon",
+    auth: {
+      login: "Ingresar",
+      signOut: "Salir",
+      titleIn: "Ingresá a tu biblioteca",
+      titleUp: "Creá tu cuenta",
+      email: "Email",
+      password: "Contraseña",
+      submitIn: "Ingresar",
+      submitUp: "Crear cuenta",
+      magic: "Enviarme un enlace por email",
+      toUp: "¿No tenés cuenta? Creá una",
+      toIn: "¿Ya tenés cuenta? Ingresá",
+      close: "Cerrar",
+      working: "Un momento…",
+      checkEmailConfirm: "Te enviamos un email para confirmar tu cuenta. Revisá tu bandeja.",
+      checkEmailMagic: "Te enviamos un enlace para ingresar. Revisá tu email.",
+      needEmail: "Escribí tu email primero.",
+    },
   },
   en: {
-    title:
-      "The year is ending and I have no idea how many books I read in 2026. I don't want that to happen again.",
+    title: [
+      "The year is ending and I have no idea how many books I read in 2026.",
+      "I don't want that to happen again.",
+    ],
     lead:
       "Mi Biblioteca is your digital bookshelf: keep track of what you've read and what you want to read, effortlessly.",
     points: [
@@ -73,5 +114,23 @@ export const copy: Record<Lang, Copy> = {
     ],
     cta: "Open my library",
     ctaHint: "Hackathon project",
+    auth: {
+      login: "Sign in",
+      signOut: "Sign out",
+      titleIn: "Sign in to your library",
+      titleUp: "Create your account",
+      email: "Email",
+      password: "Password",
+      submitIn: "Sign in",
+      submitUp: "Create account",
+      magic: "Email me a sign-in link",
+      toUp: "No account? Create one",
+      toIn: "Already have an account? Sign in",
+      close: "Close",
+      working: "One moment…",
+      checkEmailConfirm: "We sent you an email to confirm your account. Check your inbox.",
+      checkEmailMagic: "We sent you a sign-in link. Check your email.",
+      needEmail: "Enter your email first.",
+    },
   },
 };

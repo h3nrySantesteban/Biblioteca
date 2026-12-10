@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { Book, BookStatus } from "./types";
 import { sampleBooks } from "./data/sample";
 import { Shelf } from "./components/Shelf";
+import { supabase } from "./lib/supabase";
 
 type Filter = "todos" | BookStatus;
 
@@ -41,6 +42,15 @@ export default function App() {
         </nav>
         <button className="add" disabled title="Próximamente: escanear ISBN">
           + Agregar libro
+        </button>
+        <button
+          className="add"
+          onClick={async () => {
+            await supabase.auth.signOut();
+            window.location.hash = "";
+          }}
+        >
+          Salir
         </button>
       </header>
 
