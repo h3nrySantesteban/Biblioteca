@@ -5,7 +5,7 @@ import { BookCover } from "./BookCover";
 // Ancho de una portada + separación; debe coincidir con --book-w y --book-gap en CSS.
 const BOOK_W = 128;
 const GAP = 18;
-const SHELF_PADDING = 48;
+const SHELF_PADDING = 0;
 
 function chunk<T>(items: T[], size: number): T[][] {
   const rows: T[][] = [];
