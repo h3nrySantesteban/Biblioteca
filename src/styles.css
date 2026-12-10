@@ -1,0 +1,143 @@
+:root {
+  --book-w: 128px;
+  --book-h: 192px;
+  --book-gap: 18px;
+  --wood-dark: #3b2416;
+  --wood: #6b4226;
+  --wood-light: #8a5a35;
+  --back: #2a1a10;
+  --paper: #f3ead8;
+  --accent: #e0a458;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #1c120c;
+  color: var(--paper);
+}
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ---------- Barra superior ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 16px 32px;
+  background: var(--wood-dark);
+  border-bottom: 3px solid #25150c;
+}
+.topbar h1 { margin: 0; font-size: 1.4rem; font-family: Georgia, serif; letter-spacing: .02em; }
+.tabs { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
+.tab {
+  background: transparent; color: var(--paper); border: 1px solid #ffffff30;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: .9rem;
+}
+.tab:hover { border-color: var(--accent); }
+.tab.active { background: var(--accent); color: #2a1a10; border-color: var(--accent); font-weight: 600; }
+.count { opacity: .7; margin-left: 4px; }
+.add {
+  background: var(--accent); color: #2a1a10; border: none; padding: 8px 16px;
+  border-radius: 8px; font-weight: 600; cursor: pointer;
+}
+.add:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Estantería ---------- */
+main { flex: 1; padding: 32px 16px 56px; }
+
+.bookcase {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 0 8px;
+  background:
+    linear-gradient(90deg, #0000001a, transparent 4%, transparent 96%, #0000001a),
+    var(--back);
+  border: 14px solid var(--wood);
+  border-image: linear-gradient(135deg, var(--wood-light), var(--wood), var(--wood-dark)) 1;
+  border-radius: 6px;
+  box-shadow: 0 20px 50px #000a, inset 0 0 60px #000b;
+}
+
+.shelf { padding: 0 48px; }
+
+.shelf-books {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--book-gap);
+  min-height: calc(var(--book-h) + 24px);
+  padding-top: 20px;
+}
+
+.plank {
+  height: 18px;
+  margin: 0 -48px 24px;
+  background: linear-gradient(180deg, var(--wood-light), var(--wood) 55%, var(--wood-dark));
+  box-shadow: 0 8px 14px #0008;
+  border-top: 1px solid #ffffff22;
+}
+
+/* ---------- Libros ---------- */
+.book {
+  position: relative;
+  width: var(--book-w);
+  height: var(--book-h);
+  padding: 0;
+  border: none;
+  border-radius: 2px 4px 4px 2px;
+  background: none;
+  cursor: pointer;
+  flex: none;
+  box-shadow: 4px 6px 10px #000a;
+  transition: transform .15s ease, box-shadow .15s ease;
+  transform-origin: bottom center;
+}
+.book:hover, .book:focus-visible {
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 6px 14px 18px #000c;
+  outline: none;
+  z-index: 2;
+}
+.book img, .book-fallback {
+  width: 100%; height: 100%; display: block; object-fit: cover; border-radius: inherit;
+}
+/* Lomo: franja de luz/sombra sobre el borde izquierdo. */
+.spine {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(90deg, #0000004d 0, #ffffff22 4%, transparent 9%);
+}
+
+.book-fallback {
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 14px 10px 12px 14px; text-align: left;
+}
+.fb-title { font-family: Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1.15; color: #fff; }
+.fb-author { font-size: .72rem; opacity: .85; color: #fff; }
+
+/* ---------- Detalle ---------- */
+.overlay {
+  position: fixed; inset: 0; background: #000a; display: grid; place-items: center; padding: 16px; z-index: 10;
+}
+.detail {
+  background: var(--paper); color: #2a1a10; padding: 24px 28px; border-radius: 12px;
+  max-width: 420px; width: 100%; box-shadow: 0 20px 60px #000c;
+}
+.detail h2 { margin: 0 0 4px; font-family: Georgia, serif; }
+.authors { margin: 0 0 12px; opacity: .75; }
+.meta { font-size: .85rem; opacity: .7; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #0001; font-size: .8rem; }
+.badge.read { background: #2e7d3233; color: #1b5e20; }
+.badge.want { background: #e0a45866; color: #6b3d00; }
+.close {
+  margin-top: 8px; background: #2a1a10; color: var(--paper); border: none;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 12px 16px; gap: 12px; }
+  .shelf { padding: 0 20px; }
+  .plank { margin: 0 -20px 20px; }
+}

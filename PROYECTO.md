@@ -3,8 +3,8 @@
 ## Idea
 Aplicación para almacenar los libros que ya leíste y los que querés leer. Incluye un módulo de carga/escaneo para no tener que ingresar los datos a mano.
 
-## Equipo
-Dos personas (el usuario y un amigo).
+## Participación
+La hackathon es **individual**: el proyecto lo desarrolla una sola persona (se pensaba hacerlo en dupla, pero las reglas no lo permiten). Conviene recortar el alcance a lo que se pueda terminar solo.
 
 ## Módulo de carga de libros
 
