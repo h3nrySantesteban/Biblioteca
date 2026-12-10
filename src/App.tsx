@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Book, BookStatus } from "./types";
 import { sampleBooks } from "./data/sample";
 import { Shelf } from "./components/Shelf";
+import { AddBookModal } from "./components/AddBookModal";
 import { supabase } from "./lib/supabase";
 import { deleteBook, fetchBooks, insertBooks, updateBookStatus } from "./lib/books";
 
@@ -19,6 +20,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("todos");
   const [selected, setSelected] = useState<Book | null>(null);
+  const [adding, setAdding] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -89,7 +91,7 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <button className="add" disabled title="Próximamente: escanear ISBN">
+        <button className="add" onClick={() => setAdding(true)}>
           + Agregar libro
         </button>
         <button
@@ -124,6 +126,14 @@ export default function App() {
 
         <Shelf books={visible} onSelect={setSelected} />
       </main>
+
+      {adding && (
+        <AddBookModal
+          existingIsbns={books.flatMap((b) => (b.isbn ? [b.isbn] : []))}
+          onAdded={(book) => setBooks((prev) => [...prev, book])}
+          onClose={() => setAdding(false)}
+        />
+      )}
 
       {selected && (
         <div className="overlay" onClick={() => setSelected(null)}>
